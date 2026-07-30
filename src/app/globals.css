@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #070b12;
+  --bg-soft: #0d1420;
+  --panel: #111a29;
+  --panel-2: #16203247;
+  --line: #1e2c42;
+  --line-soft: #17233590;
+  --fg: #e8eef7;
+  --fg-dim: #8ea0bb;
+  --fg-faint: #5c6d87;
+  --gold: #f5d67b;
+  --gold-deep: #b98f2c;
+  --pitch: #2fbf71;
+  --danger: #f87171;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-soft: var(--bg-soft);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-fg-dim: var(--fg-dim);
+  --color-fg-faint: var(--fg-faint);
+  --color-gold: var(--gold);
+  --color-pitch: var(--pitch);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  border-color: var(--line);
+}
+
+body {
+  background:
+    radial-gradient(900px 520px at 12% -8%, #16304d 0%, transparent 62%),
+    radial-gradient(760px 440px at 92% 4%, #251a3d 0%, transparent 58%),
+    var(--bg);
+  background-attachment: fixed;
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Numeros de atributo alinham melhor com largura fixa */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ----------------------------------------------------------- range slider */
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  height: 20px;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--track-accent, #64748b) 0%,
+    var(--track-accent, #64748b) var(--track-fill, 50%),
+    #1c2740 var(--track-fill, 50%),
+    #1c2740 100%
+  );
+}
+
+input[type="range"]::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--track-accent, #64748b) 0%,
+    var(--track-accent, #64748b) var(--track-fill, 50%),
+    #1c2740 var(--track-fill, 50%),
+    #1c2740 100%
+  );
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 16px;
+  width: 16px;
+  margin-top: -5px;
+  border-radius: 999px;
+  background: #f8fafc;
+  border: 2px solid var(--track-accent, #64748b);
+  box-shadow: 0 1px 6px #0009;
+  transition: transform 0.12s ease;
+}
+
+input[type="range"]::-moz-range-thumb {
+  height: 16px;
+  width: 16px;
+  border-radius: 999px;
+  background: #f8fafc;
+  border: 2px solid var(--track-accent, #64748b);
+  box-shadow: 0 1px 6px #0009;
+}
+
+input[type="range"]:active::-webkit-slider-thumb {
+  transform: scale(1.18);
+}
+
+input[type="range"]:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+input[type="range"]:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ----------------------------------------------------------- number input */
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* ----------------------------------------------------------- utilidades */
+
+.panel {
+  background: linear-gradient(180deg, #121b2b 0%, #0e1624 100%);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.card-shine {
+  background:
+    linear-gradient(155deg, #f5d67b 0%, #d9ae4a 22%, #8a6a1e 55%, #4a3a12 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
