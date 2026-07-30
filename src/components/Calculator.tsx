@@ -159,7 +159,7 @@ export function Calculator({ initialPlayer }: Props) {
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
         {/* ---------------------------------------------------- coluna esquerda */}
         <div className="min-w-0 space-y-5">
-          <IdentityPanel info={info} onChange={patchInfo} />
+          <IdentityPanel info={info} onChange={patchInfo} currentBonus={best.bonus} />
 
           <section className="panel">
             <header className="flex flex-wrap items-center gap-2 border-b border-line px-4 py-3">
@@ -382,9 +382,12 @@ const inputClass =
 function IdentityPanel({
   info,
   onChange,
+  currentBonus,
 }: {
   info: PlayerInfo
   onChange: <K extends keyof PlayerInfo>(key: K, value: PlayerInfo[K]) => void
+  /** bônus de reputação que o jogador está recebendo agora, para a dica não mentir */
+  currentBonus: number
 }) {
   return (
     <section className="panel p-4">
@@ -508,7 +511,14 @@ function IdentityPanel({
           />
         </Field>
 
-        <Field label="Reputação int." hint="3★ = +1 no OVR · 4★ = +2 · 5★ = +3">
+        <Field
+          label="Reputação int."
+          hint={
+            currentBonus > 0
+              ? `Somando +${currentBonus} ao OVR deste jogador`
+              : 'Sem bônus — depende das estrelas e do rating'
+          }
+        >
           <StarPicker
             value={info.internationalReputation}
             onChange={(v) => onChange('internationalReputation', v)}

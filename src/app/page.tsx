@@ -1,4 +1,6 @@
 import { Calculator } from '@/components/Calculator'
+import { ATTRIBUTE_KEYS } from '@/lib/attributes'
+import { POSITIONS } from '@/lib/ovr'
 
 export default function Home() {
   return (
@@ -9,9 +11,9 @@ export default function Home() {
           posição
         </h1>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-fg-dim">
-          Preencha os 34 atributos individuais — não os seis números da carta. O overall de cada
-          uma das 15 posições é recalculado a cada ajuste, junto com a decomposição de onde cada
-          ponto está vindo.
+          Preencha os {ATTRIBUTE_KEYS.length} atributos individuais — não os seis números da
+          carta. O overall de cada uma das {POSITIONS.length} posições é recalculado a cada
+          ajuste, junto com a decomposição de onde cada ponto está vindo.
         </p>
       </section>
       <Calculator />
