@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import Link from 'next/link'
+import { ATTRIBUTE_KEYS } from '@/lib/attributes'
+import { POSITIONS } from '@/lib/ovr'
 import './globals.css'
 
 const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] })
@@ -8,8 +10,11 @@ const geistMono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin']
 
 export const metadata: Metadata = {
   title: 'Calculadora de OVR — FC 26',
+  // contagens vindas do código: escrever à mão já rendeu uma descrição desatualizada
   description:
-    'Preencha os 34 atributos individuais de um jogador do EA SPORTS FC 26 e veja o overall calculado automaticamente em todas as 15 posições.',
+    `Preencha os ${ATTRIBUTE_KEYS.length} atributos individuais de um jogador do EA SPORTS FC 26 ` +
+    `e veja o overall calculado automaticamente nas ${POSITIONS.length} posições, com carta, ` +
+    `PlayStyles e fotos próprias para cada acabamento.`,
 }
 
 function TopBar() {
