@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { ATTRIBUTE_GROUPS, ATTRIBUTE_META } from '@/lib/attributes'
+import { PLAYSTYLE_BY_ID } from '@/lib/playstyles'
 import { calcAllPositions, bestPosition, type Position } from '@/lib/ovr'
 import { ratingBg, ratingColor } from '@/lib/format'
 import { getEditToken, type SavedPlayer } from '@/lib/players'
@@ -27,14 +28,24 @@ export function PlayerReport({ player }: { player: SavedPlayer }) {
   return (
     <div className="mt-4 grid gap-6 lg:grid-cols-[340px_minmax(0,1fr)]">
       <div className="space-y-4">
-        <PlayerCard
-          name={player.name}
-          club={player.club}
-          nation={player.nation}
-          attrs={player.attributes}
-          best={best}
-          isGoalkeeper={player.isGoalkeeper}
-        />
+        <div className="flex justify-center">
+          <PlayerCard
+            name={player.name}
+            club={player.club}
+            nation={player.nation}
+            attrs={player.attributes}
+            best={best}
+            isGoalkeeper={player.isGoalkeeper}
+            photos={{
+              photoBronze: player.photoBronze,
+              photoSilver: player.photoSilver,
+              photoGold: player.photoGold,
+              photoIcon: player.photoIcon,
+            }}
+          />
+        </div>
+
+        <PlayStylesSummary ids={player.playstyles} plusIds={player.playstylesPlus} />
 
         <section className="panel divide-y divide-line/60 text-[13px]">
           <Row label="Idade" value={player.age ? `${player.age} anos` : '—'} />
@@ -96,6 +107,45 @@ export function PlayerReport({ player }: { player: SavedPlayer }) {
         </section>
       </div>
     </div>
+  )
+}
+
+function PlayStylesSummary({ ids, plusIds }: { ids: string[]; plusIds: string[] }) {
+  if (!ids.length && !plusIds.length) return null
+
+  return (
+    <section className="panel p-3">
+      <h2 className="mb-2 text-[12px] font-bold uppercase tracking-wider text-fg-faint">
+        PlayStyles
+      </h2>
+      <div className="flex flex-wrap gap-1.5">
+        {plusIds.map((id) => {
+          const ps = PLAYSTYLE_BY_ID[id]
+          return (
+            <span
+              key={id}
+              className="flex items-center gap-1 rounded-md border border-gold/60 bg-gold/10 px-2 py-1 text-[11px] font-semibold text-gold"
+              title={ps?.effect}
+            >
+              {ps?.pt ?? id}
+              <span className="rounded bg-gold px-1 text-[9px] font-black text-[#2a2003]">+</span>
+            </span>
+          )
+        })}
+        {ids.map((id) => {
+          const ps = PLAYSTYLE_BY_ID[id]
+          return (
+            <span
+              key={id}
+              className="rounded-md border border-pitch/40 bg-pitch/[0.08] px-2 py-1 text-[11px] font-semibold text-pitch"
+              title={ps?.effect}
+            >
+              {ps?.pt ?? id}
+            </span>
+          )
+        })}
+      </div>
+    </section>
   )
 }
 

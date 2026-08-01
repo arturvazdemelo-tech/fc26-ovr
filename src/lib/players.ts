@@ -23,6 +23,15 @@ export interface PlayerInfo {
   isGoalkeeper: boolean
   /** Teto do OVR. null = sem teto. */
   potential: number | null
+  /** ids de PlayStyles normais (máx. 5) */
+  playstyles: string[]
+  /** ids de PlayStyles+ (máx. 2) */
+  playstylesPlus: string[]
+  /** uma foto por acabamento de carta */
+  photoBronze: string | null
+  photoSilver: string | null
+  photoGold: string | null
+  photoIcon: string | null
 }
 
 export interface SavedPlayer extends PlayerInfo {
@@ -47,6 +56,12 @@ export const EMPTY_INFO: PlayerInfo = {
   internationalReputation: 1,
   isGoalkeeper: false,
   potential: null,
+  playstyles: [],
+  playstylesPlus: [],
+  photoBronze: null,
+  photoSilver: null,
+  photoGold: null,
+  photoIcon: null,
 }
 
 // -------------------------------------------------------------- serializacao
@@ -73,6 +88,12 @@ export function buildPayload(info: PlayerInfo, attrs: Attributes): Record<string
     international_reputation: info.internationalReputation,
     is_goalkeeper: info.isGoalkeeper,
     potential: info.potential,
+    playstyles: info.playstyles.slice(0, 5),
+    playstyles_plus: info.playstylesPlus.slice(0, 2),
+    photo_bronze: info.photoBronze,
+    photo_silver: info.photoSilver,
+    photo_gold: info.photoGold,
+    photo_icon: info.photoIcon,
     best_position: best.position,
     best_ovr: best.ovr,
     ovr_by_position: Object.fromEntries(results.map((r) => [r.position, r.ovr])),
@@ -108,6 +129,12 @@ export function rowToPlayer(row: Row): SavedPlayer {
     internationalReputation: (row.international_reputation as number) ?? 1,
     isGoalkeeper: Boolean(row.is_goalkeeper),
     potential: (row.potential as number) ?? null,
+    playstyles: (row.playstyles as string[]) ?? [],
+    playstylesPlus: (row.playstyles_plus as string[]) ?? [],
+    photoBronze: (row.photo_bronze as string) ?? null,
+    photoSilver: (row.photo_silver as string) ?? null,
+    photoGold: (row.photo_gold as string) ?? null,
+    photoIcon: (row.photo_icon as string) ?? null,
     attributes: attrs,
     bestPosition: String(row.best_position ?? ''),
     bestOvr: Number(row.best_ovr ?? 0),
@@ -216,6 +243,12 @@ const LIST_COLUMNS = [
   'international_reputation',
   'is_goalkeeper',
   'potential',
+  'playstyles',
+  'playstyles_plus',
+  'photo_bronze',
+  'photo_silver',
+  'photo_gold',
+  'photo_icon',
   'best_position',
   'best_ovr',
   ...ATTRIBUTE_KEYS.map((k: AttributeKey) => toSnakeCase(k)),
